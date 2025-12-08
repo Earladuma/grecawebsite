@@ -6,39 +6,6 @@ import Particles from "@tsparticles/react";
 import { loadSlim } from "tsparticles-slim";
 import "tailwindcss/tailwind.css";
 
-// ---------------- PARTICLES BACKGROUND ----------------
-const ParticleBackground = () => {
-  const particlesInit = useCallback(async (engine: any) => {
-    await loadSlim(engine);
-  }, []);
-
-  return (
-    <Particles
-      id="tsparticles"
-      init={particlesInit}
-      options={{
-        fullScreen: { enable: true, zIndex: 0 },
-        background: { color: "transparent" },
-        fpsLimit: 60,
-        interactivity: {
-          events: { onHover: { enable: true, mode: "repulse" }, onClick: { enable: true, mode: "push" } },
-          modes: { repulse: { distance: 120 }, push: { quantity: 2 } },
-        },
-        particles: {
-          number: { value: 50, density: { enable: true, value_area: 800 } },
-          color: { value: ["#34D399", "#10B981", "#047857"] },
-          shape: { type: "circle" },
-          opacity: { value: 0.5 },
-          size: { value: { min: 2, max: 6 } },
-          move: { enable: true, speed: 1.5, direction: "none", outModes: "bounce" },
-        },
-        detectRetina: true,
-      }}
-      style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
-    />
-  );
-};
-
 // ---------------- SECTION WRAPPER ----------------
 interface SectionWrapperProps {
   children: React.ReactNode;
@@ -47,7 +14,6 @@ interface SectionWrapperProps {
 }
 const SectionWrapper = ({ children, gradient, id }: SectionWrapperProps) => (
   <section className={`relative py-24 px-6 md:px-20 overflow-hidden ${gradient || ""}`} id={id}>
-    <ParticleBackground />
     <div className="relative z-10">{children}</div>
   </section>
 );
@@ -88,9 +54,16 @@ const initialNews = [
 ];
 
 const initialGallery = [
-  { type: "image", src: "/images/action1.jpg", caption: "Community Clean-up Day 🌿" },
-  { type: "image", src: "/images/action2.jpg", caption: "Tree Planting Initiative 🌳" },
-  { type: "video", src: "/videos/action1.mp4", caption: "Women Empowerment Workshop 🎥" },
+  { type: "image", src: "/images/action1.jpg", caption: "GRECA Team posing with other guests of Honor after Graduation 🌿" },
+  { type: "image", src: "/images/action2.jpg", caption: "GRECA Team with other guests during the graduation 🌳" },
+    { type: "image", src: "/images/action3.jpg", caption: "GRECA Chairperson Mr.Wakala being given a cake during the graduation ceremony" },
+
+  { type: "video", src: "/videos/action1.mp4", caption: "Morning of Opening 🎥" },
+    { type: "video", src: "/videos/action2.mp4", caption: "Abigael Barasa 🎥" },
+        { type: "video", src: "/videos/action3.mp4", caption: "Pamela Musyoka 🎥" },
+        { type: "video", src: "/videos/action4.mp4", caption: "Linda Katasi 🎥" },
+
+
 ];
 
 const testimonials = [
@@ -167,11 +140,25 @@ const [testimonialIndex, setTestimonialIndex] = useState(0);
           <p className="text-lg leading-relaxed text-gray-800">
             Our approach integrates local participation, innovation, and accountability to ensure
             impactful, replicable, and long-term solutions for every community we serve. 💡🤝
+            Creating hope, opportunity & growth in every community.
+            
+            GRECA is a Public Benefit Organization (PBO) established in 2017 and registered in 2018 in Kenya under the NGO’s Co-ordination Act. Our purpose is to advance sustainable community development initiatives.
+
+We are a community-based, non-governmental, and non-profit organization dedicated to empowering vulnerable populations. We implement various programs across Bungoma and other counties, focusing on:
+
+Livelihoods and Economic Empowerment
+Education and Youth Development
+Health and Psychosocial Support
+Environmental Conservation
+Our work is driven by a passionate team and governed by a dedicated board committed to transparency and accountability.
 
           </p>
         </motion.div>
       </SectionWrapper>
+
+      
 {/* Vision & Mission */}
+
       {/* Vision & Mission */}
 <SectionWrapper gradient="bg-gradient-to-r from-green-50 to-green-100" id="about">
   <motion.div
@@ -185,6 +172,11 @@ const [testimonialIndex, setTestimonialIndex] = useState(0);
     <p><strong>Vision:</strong> To create a world of hope, opportunity, and growth in every community.</p>
     <p><strong>Mission:</strong> An environment where every member of the community has the opportunity to participate and contribute to improving all aspects of life to achieve their full potential.</p>
     <p><strong>Executive Director Note:</strong> Rural development is essential for community economic development and empowerment, especially in developing countries. Sustainability, mainstreaming, and replicability of projects are core to our impact. — Joy Nawanga Wasilwa</p>
+    <p><strong>Core Values:</strong> Integrity: Upholding honesty and ethical practices.
+Compassion: Showing empathy and care.
+Empowerment: Fostering self-reliance and growth.
+Sustainability: Promoting long-term well-being.
+Collaboration: Working together for greater impact.</p>
 
     {/* GRECA Perspective */}
     <h3 className="text-2xl font-semibold mt-6">GRECA Perspective on Rural Poverty 🌱</h3>
@@ -207,6 +199,140 @@ const [testimonialIndex, setTestimonialIndex] = useState(0);
     </ul>
   </motion.div>
 </SectionWrapper>
+{/* ================= CORE PROGRAMS & ACTIVITIES ================= */}
+<section
+  id="programs"
+  className="relative w-full bg-gradient-to-b from-green-50 to-white py-24 px-6"
+>
+  <div className="max-w-7xl mx-auto">
+
+    {/* Title */}
+    <div className="text-center mb-16">
+      <h2 className="text-4xl md:text-5xl font-bold text-green-800 leading-tight">
+        Our Core Programs & Activities
+      </h2>
+      <p className="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+        GRECA empowers communities through transformational activities designed
+        for sustainable impact, empowerment, and resilience in rural and
+        marginalized regions.
+      </p>
+    </div>
+
+    {/* Overview list */}
+    <div className="grid md:grid-cols-2 gap-10 mb-24">
+      <div className="p-8 rounded-2xl shadow-lg bg-white border border-green-100">
+        <h3 className="text-2xl font-semibold text-green-700 mb-4">
+          Community Empowerment
+        </h3>
+        <p className="text-gray-700 leading-relaxed">
+          Skills development, micro-enterprise creation and financial literacy
+          programs that equip individuals and families to become economically
+          independent.
+        </p>
+      </div>
+
+      <div className="p-8 rounded-2xl shadow-lg bg-white border border-green-100">
+        <h3 className="text-2xl font-semibold text-green-700 mb-4">
+          Education Initiatives
+        </h3>
+        <p className="text-gray-700 leading-relaxed">
+          Scholarships, mentorship, and life-skills training designed to
+          empower vulnerable and underprivileged learners for a brighter
+          future.
+        </p>
+      </div>
+
+      <div className="p-8 rounded-2xl shadow-lg bg-white border border-green-100">
+        <h3 className="text-2xl font-semibold text-green-700 mb-4">
+          Environmental Conservation
+        </h3>
+        <p className="text-gray-700 leading-relaxed">
+          Tree planting, WaSH projects, and sustainable waste management
+          practices that protect natural resources and promote climate
+          resilience.
+        </p>
+      </div>
+
+      <div className="p-8 rounded-2xl shadow-lg bg-white border border-green-100">
+        <h3 className="text-2xl font-semibold text-green-700 mb-4">
+          Health & Rehabilitation
+        </h3>
+        <p className="text-gray-700 leading-relaxed">
+          Counselling, recovery programs, and psychosocial support for
+          individuals affected by trauma, addiction, and social reintegration
+          challenges.
+        </p>
+      </div>
+    </div>
+
+    {/* Highlighted Programs */}
+    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+      {/* 1 */}
+      <div className="p-8 bg-white rounded-3xl shadow-xl border-t-4 border-green-600 hover:scale-105 transition-transform duration-300 flex flex-col">
+        <h4 className="text-xl font-bold text-green-800 mb-4">
+          Vocational Training
+        </h4>
+        <p className="text-gray-600 flex-grow">
+          We empower youth and women with vocational skills like tailoring,
+          carpentry and computing to build sustainable livelihoods and reduce
+          unemployment.
+        </p>
+
+        <button className="mt-6 px-5 py-3 text-white bg-green-700 hover:bg-green-800 rounded-full font-semibold transition">
+          Discover Impact →
+        </button>
+      </div>
+
+      {/* 2 */}
+      <div className="p-8 bg-white rounded-3xl shadow-xl border-t-4 border-green-600 hover:scale-105 transition-transform duration-300 flex flex-col">
+        <h4 className="text-xl font-bold text-green-800 mb-4">
+          Education Support
+        </h4>
+        <p className="text-gray-600 flex-grow">
+          Scholarships, mentorship, and life-skills programs designed to keep
+          vulnerable children in school and unlock their full potential.
+        </p>
+
+        <button className="mt-6 px-5 py-3 text-white bg-green-700 hover:bg-green-800 rounded-full font-semibold transition">
+          Discover Impact →
+        </button>
+      </div>
+
+      {/* 3 */}
+      <div className="p-8 bg-white rounded-3xl shadow-xl border-t-4 border-green-600 hover:scale-105 transition-transform duration-300 flex flex-col">
+        <h4 className="text-xl font-bold text-green-800 mb-4">
+          Health & Rehabilitation
+        </h4>
+        <p className="text-gray-600 flex-grow">
+          Counseling, recovery support, therapy sessions and community
+          reintegration programs for affected individuals.
+        </p>
+
+        <button className="mt-6 px-5 py-3 text-white bg-green-700 hover:bg-green-800 rounded-full font-semibold transition">
+          Discover Impact →
+        </button>
+      </div>
+
+      {/* 4 */}
+      <div className="p-8 bg-white rounded-3xl shadow-xl border-t-4 border-green-600 hover:scale-105 transition-transform duration-300 flex flex-col">
+        <h4 className="text-xl font-bold text-green-800 mb-4">
+          Environmental Action
+        </h4>
+        <p className="text-gray-600 flex-grow">
+          Tree planting drives, clean water initiatives, and modern waste
+          management solutions for sustainable rural communities.
+        </p>
+
+        <button className="mt-6 px-5 py-3 text-white bg-green-700 hover:bg-green-800 rounded-full font-semibold transition">
+          Discover Impact →
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
  {/* Objectives */}
       <SectionWrapper gradient="bg-gradient-to-r from-green-200 to-green-300">
@@ -301,69 +427,168 @@ const [testimonialIndex, setTestimonialIndex] = useState(0);
       </SectionWrapper>
       {/* Donate / Join / Volunteer Forms */}
       <AnimatePresence>
-        {showDonateForm && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/70 z-50 flex justify-center items-center p-6">
-            <div className="bg-white p-6 rounded-lg max-w-lg w-full relative shadow-2xl">
-              <h3 className="text-2xl font-bold mb-4">Donate 💚</h3>
-              <form className="flex flex-col gap-4">
-                <input type="text" placeholder="Full Name" className="border p-3 rounded" />
-                <input type="email" placeholder="Email" className="border p-3 rounded" />
-                <input type="number" placeholder="Amount (KES)" className="border p-3 rounded" />
-                <select className="border p-3 rounded">
-                  <option>Choose Donation Category</option>
-                  <option>Education</option>
-                  <option>Health</option>
-                  <option>Women Empowerment</option>
-                  <option>Youth Programs</option>
-                </select>
-                <select className="border p-3 rounded">
-                  <option>Payment Method</option>
-                  <option>M-PESA</option>
-                  <option>Bank Transfer</option>
-                  <option>Credit/Debit Card</option>
-                </select>
-                <button type="submit" className="bg-green-700 text-white px-6 py-3 rounded hover:bg-green-800 transition font-semibold shadow-lg">Donate Now</button>
-                <button type="button" onClick={() => setShowDonateForm(false)} className="absolute top-2 right-2 text-gray-700 font-bold">✕</button>
-              </form>
-            </div>
-          </motion.div>
-        )}
+  {/* ---------------- DONATE FORM ---------------- */}
+  {showDonateForm && (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 bg-black/70 z-50 flex justify-center items-center p-6"
+    >
+      <div className="bg-white p-6 rounded-lg max-w-lg w-full relative shadow-2xl">
+        <h3 className="text-2xl font-bold mb-4">Donate 💚</h3>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const form = e.currentTarget as HTMLFormElement;
+            const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+            const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+            const amount = (form.elements.namedItem("amount") as HTMLInputElement).value;
+            const category = (form.elements.namedItem("category") as HTMLSelectElement).value;
+            const method = (form.elements.namedItem("method") as HTMLSelectElement).value;
 
-        {showJoinForm && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/70 z-50 flex justify-center items-center p-6">
-            <div className="bg-white p-6 rounded-lg max-w-lg w-full relative shadow-2xl">
-              <h3 className="text-2xl font-bold mb-4">Join Us 🤝</h3>
-              <form className="flex flex-col gap-4">
-                <input type="text" placeholder="Full Name" className="border p-3 rounded" />
-                <input type="email" placeholder="Email" className="border p-3 rounded" />
-                <input type="text" placeholder="Phone Number" className="border p-3 rounded" />
-                <textarea placeholder="Reason to Join & Area of Interest" className="border p-3 rounded h-24"></textarea>
-                <button type="submit" className="bg-green-500 text-white px-6 py-3 rounded hover:bg-green-600 transition font-semibold shadow-lg">Apply</button>
-                <button type="button" onClick={() => setShowJoinForm(false)} className="absolute top-2 right-2 text-gray-700 font-bold">✕</button>
-              </form>
-            </div>
-          </motion.div>
-        )}
+            const message = `New Donation:\nName: ${name}\nEmail: ${email}\nAmount: ${amount} KES\nCategory: ${category}\nPayment Method: ${method}`;
+            window.open(`https://wa.me/254708632005?text=${encodeURIComponent(message)}`, "_blank");
+          }}
+          className="flex flex-col gap-4"
+        >
+          <input type="text" name="name" placeholder="Full Name" className="border p-3 rounded" required />
+          <input type="email" name="email" placeholder="Email" className="border p-3 rounded" required />
+          <input type="number" name="amount" placeholder="Amount (KES)" className="border p-3 rounded" required />
+          <select name="category" className="border p-3 rounded" required>
+            <option>Choose Donation Category</option>
+            <option>Education</option>
+            <option>Health</option>
+            <option>Women Empowerment</option>
+            <option>Youth Programs</option>
+          </select>
+          <select name="method" className="border p-3 rounded" required>
+            <option>Payment Method</option>
+            <option>M-PESA</option>
+            <option>Bank Transfer</option>
+            <option>Credit/Debit Card</option>
+          </select>
+          <button type="submit" className="bg-green-700 text-white px-6 py-3 rounded hover:bg-green-800 transition font-semibold shadow-lg">
+            Donate Now
+          </button>
+          <button type="button" onClick={() => setShowDonateForm(false)} className="absolute top-2 right-2 text-gray-700 font-bold">✕</button>
+        </form>
+      </div>
+    </motion.div>
+  )}
 
-        {showVolunteerForm && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/70 z-50 flex justify-center items-center p-6">
-            <div className="bg-white p-6 rounded-lg max-w-lg w-full relative shadow-2xl">
-              <h3 className="text-2xl font-bold mb-4">Volunteer 🌟</h3>
-              <form className="flex flex-col gap-4">
-                <input type="text" placeholder="Full Name" className="border p-3 rounded" />
-                <input type="email" placeholder="Email" className="border p-3 rounded" />
-                <input type="text" placeholder="Phone Number" className="border p-3 rounded" />
-                <textarea placeholder="Area of Expertise & Availability" className="border p-3 rounded h-24"></textarea>
-                <button type="submit" className="bg-green-400 text-white px-6 py-3 rounded hover:bg-green-500 transition font-semibold shadow-lg">Sign Up</button>
-                <button type="button" onClick={() => setShowVolunteerForm(false)} className="absolute top-2 right-2 text-gray-700 font-bold">✕</button>
-              </form>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+  {/* ---------------- JOIN US FORM ---------------- */}
+  {showJoinForm && (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 bg-black/70 z-50 flex justify-center items-center p-6"
+    >
+      <div className="bg-white p-6 rounded-lg max-w-lg w-full relative shadow-2xl">
+        <h3 className="text-2xl font-bold mb-4">Join Us 🤝</h3>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const form = e.currentTarget as HTMLFormElement;
+            const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+            const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+            const phone = (form.elements.namedItem("phone") as HTMLInputElement).value;
+            const reason = (form.elements.namedItem("reason") as HTMLTextAreaElement).value;
+
+            const message = `New Join Request:\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nReason/Interest: ${reason}`;
+            window.open(`https://wa.me/254708632005?text=${encodeURIComponent(message)}`, "_blank");
+          }}
+          className="flex flex-col gap-4"
+        >
+          <input type="text" name="name" placeholder="Full Name" className="border p-3 rounded" required />
+          <input type="email" name="email" placeholder="Email" className="border p-3 rounded" required />
+          <input type="text" name="phone" placeholder="Phone Number" className="border p-3 rounded" required />
+          <textarea name="reason" placeholder="Reason to Join & Area of Interest" className="border p-3 rounded h-24" required></textarea>
+          <button type="submit" className="bg-green-500 text-white px-6 py-3 rounded hover:bg-green-600 transition font-semibold shadow-lg">
+            Apply
+          </button>
+          <button type="button" onClick={() => setShowJoinForm(false)} className="absolute top-2 right-2 text-gray-700 font-bold">✕</button>
+        </form>
+      </div>
+    </motion.div>
+  )}
+
+  {/* ---------------- VOLUNTEER FORM ---------------- */}
+  {showVolunteerForm && (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 bg-black/70 z-50 flex justify-center items-center p-6"
+    >
+      <div className="bg-white p-6 rounded-lg max-w-lg w-full relative shadow-2xl">
+        <h3 className="text-2xl font-bold mb-4">Volunteer 🌟</h3>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const form = e.currentTarget as HTMLFormElement;
+            const name = (form.elements.namedItem("name") as HTMLInputElement).value;
+            const email = (form.elements.namedItem("email") as HTMLInputElement).value;
+            const phone = (form.elements.namedItem("phone") as HTMLInputElement).value;
+            const expertise = (form.elements.namedItem("expertise") as HTMLTextAreaElement).value;
+
+            const message = `New Volunteer Signup:\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nExpertise & Availability: ${expertise}`;
+            window.open(`https://wa.me/254708632005?text=${encodeURIComponent(message)}`, "_blank");
+          }}
+          className="flex flex-col gap-4"
+        >
+          <input type="text" name="name" placeholder="Full Name" className="border p-3 rounded" required />
+          <input type="email" name="email" placeholder="Email" className="border p-3 rounded" required />
+          <input type="text" name="phone" placeholder="Phone Number" className="border p-3 rounded" required />
+          <textarea name="expertise" placeholder="Area of Expertise & Availability" className="border p-3 rounded h-24" required></textarea>
+          <button type="submit" className="bg-green-400 text-white px-6 py-3 rounded hover:bg-green-500 transition font-semibold shadow-lg">
+            Sign Up
+          </button>
+          <button type="button" onClick={() => setShowVolunteerForm(false)} className="absolute top-2 right-2 text-gray-700 font-bold">✕</button>
+        </form>
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
+
+{/* Contact Section */}
+<section id="contact" className="py-20 bg-green-700 text-white text-center px-6">
+  <h2 className="text-4xl font-bold mb-6">Contact GRECA</h2>
+  <p className="mb-10 text-lg">
+    Reach us directly via WhatsApp, Call or SMS
+  </p>
+
+  <div className="flex flex-col md:flex-row items-center justify-center gap-6">
+
+    {/* WhatsApp */}
+    <a
+      href="https://wa.me/254708632005"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="bg-green-500 hover:bg-green-600 px-8 py-4 rounded-full text-lg font-semibold shadow-lg transition"
+    >
+      💬 WhatsApp Us
+    </a>
+
+    {/* Phone Call */}
+    <a
+      href="tel:+254708632005"
+      className="bg-white text-green-700 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-semibold shadow-lg transition"
+    >
+      📞 Call Us
+    </a>
+
+    {/* SMS */}
+    <a
+      href="sms:+254708632005"
+      className="bg-green-900 hover:bg-green-800 px-8 py-4 rounded-full text-lg font-semibold shadow-lg transition"
+    >
+      ✉️ Send SMS
+    </a>
+
+  </div>
+</section>
 
       {/* Contact & Footer */}
       <SectionWrapper gradient="bg-gradient-to-r from-green-600 to-green-700" id="contact">
@@ -379,6 +604,15 @@ const [testimonialIndex, setTestimonialIndex] = useState(0);
       <footer className="bg-green-700 text-white p-6 text-center">
         <p>© 2025 GRECA. All Rights Reserved. 🌍💚</p>
       </footer>
+      <a
+  href="https://wa.me/254708632005"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl transition"
+>
+  💬Chat Us
+</a>
+
     </main>
   );
 }
